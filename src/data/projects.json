@@ -1,0 +1,51 @@
+[
+  {
+    "type": "website",
+    "title": "ZenDoc - Private Document Toolkit",
+    "description": "A 100% client-side suite of 34 PDF & Image tools featuring WebRTC P2P file transfer (Ghost Share), Edge AI, and offline PWA support. Zero server uploads — your files never leave your browser.",
+    "media": "https://zendoc-gamma.vercel.app/",
+    "role": "WebRTC · Edge AI · PWA",
+    "year": "",
+    "category": "Web App",
+    "image": "./Asset/img/projects/zendoc.jpg"
+  },
+  {
+    "type": "website",
+    "title": "The Online C Runner",
+    "description": "A responsive online C compiler built with HTML, CSS, Bootstrap and Vanilla JavaScript. Users can write, compile and execute C programs directly in the browser using the Wandbox Compiler API.",
+    "media": "https://tanishq-kushwaha.github.io/The-Online-C-Runner/",
+    "role": "HTML · CSS · Bootstrap · JavaScript",
+    "year": "",
+    "category": "Developer Tool",
+    "image": "./Asset/img/projects/c-runner.png",
+    "repo": "https://github.com/Tanishq-kushwaha/The-Online-C-Runner"
+  },
+  {
+    "type": "website",
+    "title": "Cyber-Safe Password Analyzer",
+    "description": "A security tool built with HTML5, CSS3 and JavaScript to analyze and strengthen password security.",
+    "media": "https://tanishq-kushwaha.github.io/Cyber-Safe-Password-Analyzer/",
+    "role": "HTML5 · CSS3 · JavaScript",
+    "year": "",
+    "category": "Security",
+    "image": "./Asset/img/projects/password-strong.png",
+    "repo": "https://github.com/Tanishq-kushwaha/Cyber-Safe-Password-Analyzer",
+    "renders": [
+      {
+        "solid": "./Asset/img/projects/password-weak.png",
+        "final": "./Asset/img/projects/password-strong.png"
+      }
+    ]
+  },
+  {
+    "type": "website",
+    "title": "BTEUP Result Link Generator",
+    "description": "A lightweight utility hosted on GitHub Pages to generate and manage result links efficiently.",
+    "media": "https://tanishq-kushwaha.github.io/BTE-Result-Generator/",
+    "role": "GitHub Pages utility",
+    "year": "",
+    "category": "Utility",
+    "image": "./Asset/img/projects/bte.png",
+    "repo": "https://github.com/Tanishq-kushwaha/BTE-Result-Generator"
+  }
+]

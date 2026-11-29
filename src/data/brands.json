@@ -1,0 +1,38 @@
+[
+  {
+    "file": "html.svg",
+    "name": "HTML5"
+  },
+  {
+    "file": "css.svg",
+    "name": "CSS3"
+  },
+  {
+    "file": "js.svg",
+    "name": "JavaScript"
+  },
+  {
+    "file": "bootstrap.svg",
+    "name": "Bootstrap"
+  },
+  {
+    "file": "git.svg",
+    "name": "Git"
+  },
+  {
+    "file": "github.svg",
+    "name": "GitHub"
+  },
+  {
+    "file": "c.svg",
+    "name": "C"
+  },
+  {
+    "file": "cpp.svg",
+    "name": "C++"
+  },
+  {
+    "file": "sql.svg",
+    "name": "SQL"
+  }
+]

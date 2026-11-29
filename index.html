@@ -1,88 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Theme flash prevention — page load pe galat theme flash na ho -->
-    <script>
-        (function () {
-            try {
-                var savedTheme = localStorage.getItem('theme');
-                if (savedTheme === 'dark') {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                }
-            } catch (err) { /* localStorage blocked -> ignore */ }
-        })();
-    </script>
-
-    <meta name="google-site-verification" content="hdczW-LOYtQgz2_vqH6aSem-Pdx83Hzbb-7zvYO3N9s" />
-    <meta name="msvalidate.01" content="6B8F79A8DD87ADE763C27590AE38233F" />
-    <title>Tanishq's Developer Portfolio</title>
-
-    <meta name="description"
-        content="Tanishq Kushwaha - Frontend Developer & NASSCOM certified Junior Software Developer specializing in logic-driven web systems and cybersecurity fundamentals.">
-    <meta name="keywords"
-        content="Tanishq Kushwaha Portfolio, Frontend Developer Kanpur, Junior Software Developer, Cybersecurity Tanishq, Logic Builder, Frontend Developer, Tanishk Kushwaha, Tanish Kushwaha, Tanishk, Tanish, Tanishq Portfolio, Junior Software Developer Kanpur">
-    <meta name="author" content="Tanishq Kushwaha">
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://tanishq-kushwaha.github.io/tanishq-portfolio/">
-    <meta property="og:title" content="Tanishq Kushwaha | Junior Software Developer">
-    <meta property="og:description"
-        content="Tanishq Kushwaha - IT student at Government Polytechnic, Kanpur and NASSCOM certified Junior Software Developer. Passionate about building strong programming logic and exploring Cybersecurity fundamentals.">
-    <meta property="og:image" content="https://tanishq-kushwaha.github.io/tanishq-portfolio/assets/photo2.jpg">
-
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://tanishq-kushwaha.github.io/tanishq-portfolio/">
-    <meta property="twitter:title" content="Tanishq Kushwaha | Junior Software Developer">
-    <meta property="twitter:description"
-        content="Tanishq Kushwaha - IT student at Government Polytechnic, Kanpur and NASSCOM certified Junior Software Developer. Passionate about building strong programming logic and exploring Cybersecurity fundamentals.">
-    <meta property="twitter:image" content="https://tanishq-kushwaha.github.io/tanishq-portfolio/assets/photo2.jpg">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-
-    <!-- Performance tier detection — heavy styles se pehle chalta hai -->
-    <script>
-        (function () {
-            try {
-                var root = document.documentElement;
-                var params = new URLSearchParams(location.search);
-                var force = params.get('perf'); // ?perf=lite ya ?perf=full se test kar sakte ho
-
-                if (force === 'full') { root.setAttribute('data-perf', 'full'); return; }
-                if (force === 'lite') { root.setAttribute('data-perf', 'lite'); return; }
-
-                var cores = navigator.hardwareConcurrency || 4;
-                var mem = navigator.deviceMemory || 4;
-                var conn = navigator.connection;
-                var saveData = conn && conn.saveData;
-                var slowNet = conn && /(^|-)2g$/.test(conn.effectiveType || '');
-
-                // Conservative heuristic — sirf obvious weak devices ko pakadta hai.
-                // Baaki kaam runtime FPS watchdog (js/perf.js) karega.
-                if (cores <= 2 || mem <= 2 || saveData || slowNet) {
-                    root.setAttribute('data-perf', 'lite');
-                }
-            } catch (e) { /* ignore */ }
-        })();
-    </script>
-    <link rel="preload" as="image" href="assets/photo2.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css">
-
-    <script type="application/ld+json">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <meta name="google-site-verification" content="hdczW-LOYtQgz2_vqH6aSem-Pdx83Hzbb-7zvYO3N9s" />
+  <meta name="msvalidate.01" content="6B8F79A8DD87ADE763C27590AE38233F" />
+  <meta name="description"
+    content="Tanishq Kushwaha - Frontend Developer & NASSCOM certified Junior Software Developer specializing in logic-driven web systems and cybersecurity fundamentals.">
+  <meta name="keywords"
+    content="Tanishq Kushwaha Portfolio, Frontend Developer Kanpur, Junior Software Developer, Cybersecurity Tanishq, Logic Builder, Frontend Developer, Tanishk Kushwaha, Tanish Kushwaha, Tanishk, Tanish, Tanishq Portfolio, Junior Software Developer Kanpur">
+  <meta name="author" content="Tanishq Kushwaha">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tanishq-kushwaha.github.io/tanishq-portfolio/">
+  <meta property="og:title" content="Tanishq Kushwaha | Junior Software Developer">
+  <meta property="og:description"
+    content="Tanishq Kushwaha - IT student at Government Polytechnic, Kanpur and NASSCOM certified Junior Software Developer. Passionate about building strong programming logic and exploring Cybersecurity fundamentals.">
+  <meta property="og:image" content="https://tanishq-kushwaha.github.io/tanishq-portfolio/Asset/img/tanishq-photo.jpg">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tanishq-kushwaha.github.io/tanishq-portfolio/">
+  <meta property="twitter:title" content="Tanishq Kushwaha | Junior Software Developer">
+  <meta property="twitter:description"
+    content="Tanishq Kushwaha - IT student at Government Polytechnic, Kanpur and NASSCOM certified Junior Software Developer. Passionate about building strong programming logic and exploring Cybersecurity fundamentals.">
+  <meta property="twitter:image"
+    content="https://tanishq-kushwaha.github.io/tanishq-portfolio/Asset/img/tanishq-photo.jpg">
+  <link rel="canonical" href="https://tanishq-kushwaha.github.io/tanishq-portfolio/" />
+  <title>Tanishq's Developer Portfolio</title>
+  <link rel="icon" href="./Asset/img/favicon.png" type="image/png" />
+  <link rel="preload" href="./Asset/img/tanishq-portrait.png" as="image" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./Asset/dist/app.css" />
+  <script src="./Asset/dist/app.js" defer></script>
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Tanishq Kushwaha",
   "alternateName": ["Tanishk Kushwaha", "Tanish Kushwaha", "Tanishk", "Tanish"],
   "url": "https://tanishq-kushwaha.github.io/tanishq-portfolio/",
-  "image": "https://tanishq-kushwaha.github.io/tanishq-portfolio/assets/photo2.jpg",
+  "image": "https://tanishq-kushwaha.github.io/tanishq-portfolio/Asset/img/tanishq-photo.jpg",
   "jobTitle": "Junior Software Developer",
   "description": "IT Diploma student, frontend developer, and cybersecurity learner building logic-first web projects and software systems.",
   "address": {
@@ -97,7 +58,8 @@
   },
   "sameAs": [
     "https://www.linkedin.com/in/tanishq-kushwaha-846b05375/",
-    "https://github.com/Tanishq-kushwaha"
+    "https://github.com/Tanishq-kushwaha",
+    "https://www.instagram.com/tanishx.kushwaha/"
   ],
   "knowsAbout": [
     "Frontend Development",
@@ -113,297 +75,42 @@
 </head>
 
 <body>
-    <!-- Loading screen — visible until JS fades it out -->
-    <div class="loader" id="loader" aria-hidden="true">
-        <div class="loader-inner">
-            <span class="loader-brand">Tani$hq<span class="loader-dot">.</span></span>
-            <div class="loader-bar">
-                <div class="loader-bar-fill"></div>
-            </div>
-            <span class="loader-count">0%</span>
-        </div>
-    </div>
+  <div id="root"></div>
+  <noscript>
+    <main style="background:#090909;color:#eee;padding:40px;font-family:sans-serif;line-height:1.7">
+      <h1>Tanishq Kushwaha, Junior Software Developer</h1>
+      <p>Independent Developer, Kanpur, India. Enable JavaScript to open the interactive portfolio.</p>
 
-    <!-- Advanced custom cursor -->
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+      <h2>About Me</h2>
+      <p>I am a Frontend Developer and SIDH-certified Junior Software Developer focused on building clean, responsive, and logic-first web experiences. IT student at Government Polytechnic, Kanpur, exploring computer science fundamentals and Cybersecurity basics.</p>
+      <p>Skills: HTML5, CSS3, JavaScript, Bootstrap, MS Office, Git &amp; GitHub, C, C++, SQL</p>
 
-    <!-- ============================================================
-         Background Layer — Theme ke hisaab se cosmic (dark) ya aurora (light)
-         Ye click/scroll/selection ko block nahi karta (pointer-events: none).
-    ============================================================ -->
-    <div class="bg-layer" aria-hidden="true">
-        <canvas id="bg-canvas"></canvas>
-    </div>
+      <h2>My Projects</h2>
+      <h3>ZenDoc - Private Document Toolkit</h3>
+      <p>A 100% client-side suite of 34 PDF &amp; Image tools featuring WebRTC P2P file transfer (Ghost Share), Edge AI, and offline PWA support. Zero server uploads, your files never leave your browser.</p>
+      <p><a style="color:#ff5d65" href="https://zendoc-gamma.vercel.app/">ZenDoc live demo</a></p>
+      <h3>BTEUP Result Link Generator</h3>
+      <p>A lightweight utility hosted on GitHub Pages to generate and manage result links efficiently.</p>
+      <p><a style="color:#ff5d65" href="https://tanishq-kushwaha.github.io/BTE-Result-Generator/">Result Generator live demo</a> | <a style="color:#ff5d65" href="https://github.com/Tanishq-kushwaha/BTE-Result-Generator">Result Generator on GitHub</a></p>
+      <h3>Cyber-Safe Password Analyzer</h3>
+      <p>A security tool built with HTML5, CSS3 and JavaScript to analyze and strengthen password security.</p>
+      <p><a style="color:#ff5d65" href="https://tanishq-kushwaha.github.io/Cyber-Safe-Password-Analyzer/">Password Analyzer live demo</a> | <a style="color:#ff5d65" href="https://github.com/Tanishq-kushwaha/Cyber-Safe-Password-Analyzer">Password Analyzer on GitHub</a></p>
+      <h3>The Online C Runner</h3>
+      <p>A responsive online C compiler built with HTML, CSS, Bootstrap and Vanilla JavaScript. Users can write, compile and execute C programs directly in the browser using the Wandbox Compiler API.</p>
+      <p><a style="color:#ff5d65" href="https://tanishq-kushwaha.github.io/The-Online-C-Runner/">C Runner live demo</a> | <a style="color:#ff5d65" href="https://github.com/Tanishq-kushwaha/The-Online-C-Runner">C Runner on GitHub</a></p>
 
-    <!-- Scroll progress bar (GSAP/ScrollTrigger se) -->
-    <div class="scroll-progress" aria-hidden="true"></div>
+      <h2>My Certifications</h2>
+      <ul>
+        <li>Foundations of Cybersecurity, Google / Coursera: <a style="color:#ff5d65" href="https://www.coursera.org/account/accomplishments/verify/PCQJQP65PTPO">Verify</a></li>
+        <li>Junior Software Developer, Skill India / NCVET: <a style="color:#ff5d65" href="https://www.linkedin.com/in/tanishq-kushwaha-846b05375/">Verify on LinkedIn</a></li>
+        <li>Course on Computer Concepts, NIELIT: <a style="color:#ff5d65" href="https://www.linkedin.com/in/tanishq-kushwaha-846b05375/">Verify on LinkedIn</a></li>
+      </ul>
 
-    <header>
-        <nav>
-            <div class="left">Tani$hq.</div>
-
-            <ul class="nav-links" id="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#certificates">Certifications</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button></li>
-            </ul>
-
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Hero -->
-        <section id="home" class="hero">
-            <div class="hero-content">
-                <span class="hero-eyebrow">INDEPENDENT DEVELOPER &nbsp;·&nbsp; KANPUR, INDIA</span>
-                <h1>Hi, I'm <span id="typed-name" class="highlight"></span><span class="cursor">|</span></h1>
-                <p id="dynamic-role" class="dynamic-text"></p>
-
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn">View My Projects</a>
-                    <a href="#contact" class="btn outline">Contact Me</a>
-                </div>
-            </div>
-            <div class="hero-image" data-cursor="hi">
-                <!-- Orbital ring — profile image ke around ghoomta hua decorative dot -->
-                <div class="hero-orbit" aria-hidden="true"></div>
-                <img src="assets/photo2.jpg" alt="Tanishq Kushwaha - Junior Software Developer Kanpur"
-                    fetchpriority="high" width="300" height="375">
-            </div>
-            <span class="scroll-cue" aria-hidden="true">SCROLL ↓</span>
-        </section>
-
-        <!-- Infinite marquee strip -->
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-                <span class="marquee-item">Frontend Developer</span>
-                <span class="marquee-item">Software Developer</span>
-                <span class="marquee-item">Problem Solver</span>
-                <span class="marquee-item">Creative Thinker</span>
-                <span class="marquee-item">Cybersecurity Enthusiast</span>
-                <span class="marquee-item">Building Digital Experiences</span>
-                <span class="marquee-item">Driven by Logic</span>
-                <span class="marquee-item">Always Learning</span>
-            </div>
-        </div>
-
-        <!-- About -->
-        <section id="about" class="about-section">
-            <div class="section-head">
-                <span class="num">01 —</span>
-                <h2>About <span class="highlight">Me</span></h2>
-            </div>
-            <div class="about-content">
-                <p class="about-text"></p>
-
-                <div class="skills-container">
-                    <span class="skill-tag">HTML5</span>
-                    <span class="skill-tag">CSS3</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">Bootstrap</span>
-                    <span class="skill-tag">MS. Office</span>
-                    <span class="skill-tag">Git & GitHub</span>
-                    <span class="skill-tag">C language</span>
-                    <span class="skill-tag">C++</span>
-                    <span class="skill-tag">SQL</span>
-                </div>
-            </div>
-            <div class="stats-row">
-                <div class="stat-item">
-                    <span class="stat-num" data-count="4">4</span>
-                    <span class="stat-label">Projects Shipped</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-num" data-count="3">3</span>
-                    <span class="stat-label">Certifications</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-num" data-count="9" data-suffix="+">9+</span>
-                    <span class="stat-label">Technologies</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-num" data-count="100" data-suffix="%">100%</span>
-                    <span class="stat-label">Client-first</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" class="projects-section">
-            <div class="section-head">
-                <span class="num">02 —</span>
-                <h2>My <span class="highlight">Projects</span></h2>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card" data-cursor="view">
-                    <h3>ZenDoc - Private Document Toolkit</h3>
-                    <p>A 100% client-side suite of 34 PDF & Image tools featuring WebRTC P2P file transfer (Ghost
-                        Share), Edge AI, and offline PWA support. Zero server uploads — your files never leave your
-                        browser.</p>
-                    <div class="project-links">
-                        <a href="https://zendoc-gamma.vercel.app/" target="_blank" rel="noopener noreferrer"
-                            class="btn-small">Live Demo</a>
-                    </div>
-                </div>
-                <div class="project-card" data-cursor="view">
-                    <h3>BTEUP Result Link Generator</h3>
-                    <p>A lightweight utility hosted on GitHub Pages to generate and manage result links efficiently.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://tanishq-kushwaha.github.io/BTE-Result-Generator/" target="_blank"
-                            rel="noopener noreferrer" class="btn-small">Live Demo</a>
-                        <a href="https://github.com/Tanishq-kushwaha/BTE-Result-Generator" target="_blank"
-                            rel="noopener noreferrer" class="btn-small outline">GitHub</a>
-                    </div>
-                </div>
-                <div class="project-card" data-cursor="view">
-                    <h3>Cyber-Safe Password Analyzer</h3>
-                    <p>A security tool built with HTML5, CSS3 and JavaScript to analyze and strengthen password
-                        security.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://tanishq-kushwaha.github.io/Cyber-Safe-Password-Analyzer/" target="_blank"
-                            rel="noopener noreferrer" class="btn-small">Live Demo</a>
-                        <a href="https://github.com/Tanishq-kushwaha/Cyber-Safe-Password-Analyzer" target="_blank"
-                            rel="noopener noreferrer" class="btn-small outline">GitHub</a>
-                    </div>
-                </div>
-                <div class="project-card" data-cursor="view">
-                    <h3>The Online C Runner</h3>
-                    <p>
-                        A responsive online C compiler built with HTML, CSS, Bootstrap and
-                        Vanilla JavaScript. Users can write, compile and execute C programs
-                        directly in the browser using the Wandbox Compiler API.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://tanishq-kushwaha.github.io/The-Online-C-Runner/" target="_blank"
-                            rel="noopener noreferrer" class="btn-small">Live Demo</a>
-                        <a href="https://github.com/Tanishq-kushwaha/The-Online-C-Runner" target="_blank"
-                            rel="noopener noreferrer" class="btn-small outline">GitHub</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications -->
-        <section id="certificates" class="certificates-section">
-            <div class="section-head">
-                <span class="num">03 —</span>
-                <h2>My <span class="highlight">Certifications</span></h2>
-            </div>
-            <div class="certificates-grid">
-                <div class="cert-card" data-cursor="cert">
-                    <h3>Foundations of Cybersecurity</h3>
-                    <p>Google / Coursera</p>
-                    <a href="https://www.coursera.org/account/accomplishments/verify/PCQJQP65PTPO" target="_blank"
-                        rel="noopener noreferrer" class="btn-small outline mt-15">Verify</a>
-                </div>
-                <div class="cert-card" data-cursor="cert">
-                    <h3>Junior Software Developer</h3>
-                    <p>Skill India / NCVET</p>
-                    <a href="https://www.linkedin.com/in/tanishq-kushwaha-846b05375/" target="_blank"
-                        rel="noopener noreferrer" class="btn-small outline mt-15">Verify on LinkedIn</a>
-                </div>
-                <div class="cert-card" data-cursor="cert">
-                    <h3>Course on Computer Concepts</h3>
-                    <p>NIELIT</p>
-                    <a href="https://www.linkedin.com/in/tanishq-kushwaha-846b05375/" target="_blank"
-                        rel="noopener noreferrer" class="btn-small outline mt-15">Verify on LinkedIn</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="contact-section">
-            <div class="section-head">
-                <span class="num">04 —</span>
-                <h2>Get In <span class="highlight">Touch</span></h2>
-            </div>
-            <p id="contact-text"></p>
-            <div class="contact-links">
-                <a href="mailto:tanishqkushwaha09@gmail.com" class="btn" data-cursor="hello">Say Hello</a>
-                <a href="https://www.linkedin.com/in/tanishq-kushwaha-846b05375/" target="_blank"
-                    rel="noopener noreferrer" class="btn outline">LinkedIn</a>
-                <a href="https://github.com/Tanishq-kushwaha" class="btn outline" target="_blank"
-                    rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.instagram.com/tanishx.kushwaha/" class="btn outline" target="_blank"
-                    rel="noopener noreferrer">Instagram</a>
-            </div>
-        </section>
+      <h2>Get In Touch</h2>
+      <p><a style="color:#ff5d65" href="mailto:tanishqkushwaha09@gmail.com">tanishqkushwaha09@gmail.com</a></p>
+      <p><a style="color:#ff5d65" href="https://www.linkedin.com/in/tanishq-kushwaha-846b05375/">LinkedIn</a> | <a style="color:#ff5d65" href="https://github.com/Tanishq-kushwaha">GitHub</a> | <a style="color:#ff5d65" href="https://www.instagram.com/tanishx.kushwaha/">Instagram</a></p>
     </main>
-
-    <footer class="premium-footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <span class="logo">Tani$hq<span class="highlight">.</span></span>
-                <p class="tagline">Engineering Logic. Building Dominance.</p>
-            </div>
-
-            <div class="footer-copyright">
-                <p>&copy; <span id="year"></span> All Rights Reserved by <span class="highlight-name">Tanishq
-                        Kushwaha</span></p>
-            </div>
-
-            <div class="footer-status">
-                <div class="status-indicator"></div>
-                <span>Available for Elite Projects</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- GSAP Core + ScrollTrigger (CDN, pinned version) -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-
-
-    <!-- Lenis smooth scroll -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
-
-    <!-- data.js: About + Contact text | background.js: theme-aware canvas | script.js: UI + GSAP motion -->
-    <script src="js/data.js" defer></script>
-    <script src="js/background.js" defer></script>
-    <script src="js/script.js" defer></script>
-
-    <!-- premium cursor trail (if present) -->
-    <script src="js/cursor-trail.js" defer></script>
-
-    <script src="js/perf.js" defer></script>
-   
-    
-    <script>
-        (function () {
-            window.addEventListener('load', function () {
-                setTimeout(function () {
-                    var l = document.getElementById('loader');
-                    if (l && !l.classList.contains('is-hidden')) {
-                        l.classList.add('is-hidden');
-                    }
-                    document.body.classList.remove('is-loading');
-                }, 3500);
-            });
-        })();
-    </script>
-    <noscript>
-        <style>
-            .loader {
-                display: none !important;
-            }
-
-            body {
-                overflow: auto !important;
-            }
-        </style>
-    </noscript>
+  </noscript>
 </body>
 
 </html>
