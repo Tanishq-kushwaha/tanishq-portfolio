@@ -72,6 +72,7 @@
             } catch (e) { /* ignore */ }
         })();
     </script>
+    <link rel="preload" as="image" href="assets/photo2.jpg" fetchpriority="high">
     <link rel="stylesheet" href="styles.css">
 
     <script type="application/ld+json">
@@ -377,6 +378,32 @@
     <script src="js/cursor-trail.js" defer></script>
 
     <script src="js/perf.js" defer></script>
+   
+    
+    <script>
+        (function () {
+            window.addEventListener('load', function () {
+                setTimeout(function () {
+                    var l = document.getElementById('loader');
+                    if (l && !l.classList.contains('is-hidden')) {
+                        l.classList.add('is-hidden');
+                    }
+                    document.body.classList.remove('is-loading');
+                }, 3500);
+            });
+        })();
+    </script>
+    <noscript>
+        <style>
+            .loader {
+                display: none !important;
+            }
+
+            body {
+                overflow: auto !important;
+            }
+        </style>
+    </noscript>
 </body>
 
 </html>
