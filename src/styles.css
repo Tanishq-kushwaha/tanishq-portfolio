@@ -49,3 +49,4 @@ html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] *,html[data-mot
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 @media(max-width:600px){.hero-title{font-size:23.8vw}.hero-side{bottom:285px}}
 @media(max-width:370px){.hero-side{bottom:280px}}
+@media(hover:none) and (pointer:coarse){body::after{display:none}.project-picture,.hero-portrait img{filter:none}}

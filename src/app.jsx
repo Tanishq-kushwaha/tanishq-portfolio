@@ -8,6 +8,8 @@ import './styles.css';
 
 const MotionContext = createContext(true);
 const EASE = [0.22, 1, 0.36, 1];
+// Phones and tablets: skip scroll-linked effects so touch scrolling stays smooth.
+const TOUCH = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 const categories = ['All', 'Web App', 'Developer Tool', 'Security', 'Utility'];
 const featured = ['https://zendoc-gamma.vercel.app/', 'The Online C Runner', 'Cyber-Safe Password Analyzer'].map(key => archive.find(p => p.media === key || p.title === key)).filter(Boolean);
 const contact = {
@@ -31,7 +33,7 @@ const awards = [
 function Reveal({ children, className = '', delay = 0, as = 'div' }) {
   const enabled = useContext(MotionContext);
   const Component = motion[as];
-  return <Component className={className} initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.12 }} transition={{ duration: enabled ? 0.75 : 0, delay, ease: EASE }}>{children}</Component>;
+  return <Component className={className} initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: TOUCH, amount: 0.12 }} transition={{ duration: enabled ? 0.75 : 0, delay, ease: EASE }}>{children}</Component>;
 }
 
 function MediaImage({ src, alt, className = '', priority = false, ...props }) {
@@ -92,9 +94,9 @@ function Hero({ onProject }) {
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -55]);
   return <section id="home" className="hero" ref={ref}>
     <div className="hero-top"><span>FRONTEND / SOFTWARE DEVELOPER<br/><span className="muted">PROBLEM SOLVER</span></span><span className="availability"><i />AVAILABLE FOR ELITE PROJECTS</span></div>
-    <motion.div className="hero-title display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
-    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={false}><img srcSet="./Asset/img/tanishq-portrait-640.webp 640w, ./Asset/img/tanishq-portrait.webp 1024w" sizes="(max-width: 600px) 80vw, 60vw" src="./Asset/img/tanishq-portrait.webp" alt="Tanishq Kushwaha in a white shirt with red studio rim lighting" width="1024" height="1536" fetchPriority="high" /></motion.div>
-    <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
+    <motion.div className="hero-title display" aria-hidden="true" style={enabled && !TOUCH ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
+    <motion.div className="hero-portrait" style={enabled && !TOUCH ? { y: portraitY, scale: portraitScale } : {}} initial={false}><img srcSet="./Asset/img/tanishq-portrait-640.webp 640w, ./Asset/img/tanishq-portrait.webp 1024w" sizes="(max-width: 600px) 80vw, 60vw" src="./Asset/img/tanishq-portrait.webp" alt="Tanishq Kushwaha in a white shirt with red studio rim lighting" width="1024" height="1536" fetchPriority="high" /></motion.div>
+    <motion.div className="hero-intro" style={enabled && !TOUCH ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
       <p className="handwriting">Hi, I’m</p><h1 className="display">TANISHQ<span>.</span></h1><p className="hero-role">JUNIOR SOFTWARE{' '}<br />DEVELOPER</p><p className="hero-description">Engineering Logic. Building Dominance.<br />I build clean, responsive and logic-first web experiences.</p>
       <Magnetic href="#portfolio" className="primary-link">View my projects <ArrowDown size={17}/></Magnetic>
       <span className="hero-location"><MapPin size={12} /> KANPUR, INDIA</span>
@@ -113,8 +115,8 @@ function ProjectCard({ project, index, onOpen }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [-12, 12]);
   const video = ['youtube', 'drive'].includes(project.type);
-  return <motion.article ref={ref} className="project-card" layout initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.08 }} transition={{ duration: enabled ? 0.6 : 0, delay: (index % 3) * 0.06, ease: EASE }} exit={{ opacity: 0, scale: 0.96 }}>
-    <button className="project-open" onClick={() => onOpen(project)} aria-label={`View ${project.title}`}><motion.div className="project-picture" style={enabled ? { y } : {}}><MediaImage src={project.image} alt={project.title}/></motion.div><span className="project-type">{project.type === 'render' ? '3D BREAKDOWN' : video ? 'FILM / VIDEO' : project.type === 'website' ? 'WEBSITE' : 'STILL / IMAGE'}</span><span className="project-hover">{video ? <Play fill="currentColor" size={18}/> : <ArrowUpRight size={22}/>}</span><span className="project-frame" aria-hidden="true" /></button>
+  return <motion.article ref={ref} className="project-card" layout initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: TOUCH, amount: 0.08 }} transition={{ duration: enabled ? 0.6 : 0, delay: (index % 3) * 0.06, ease: EASE }} exit={{ opacity: 0, scale: 0.96 }}>
+    <button className="project-open" onClick={() => onOpen(project)} aria-label={`View ${project.title}`}><motion.div className="project-picture" style={enabled && !TOUCH ? { y } : {}}><MediaImage src={project.image} alt={project.title}/></motion.div><span className="project-type">{project.type === 'render' ? '3D BREAKDOWN' : video ? 'FILM / VIDEO' : project.type === 'website' ? 'WEBSITE' : 'STILL / IMAGE'}</span><span className="project-hover">{video ? <Play fill="currentColor" size={18}/> : <ArrowUpRight size={22}/>}</span><span className="project-frame" aria-hidden="true" /></button>
     <button className="project-caption" onClick={() => onOpen(project)}><span className="project-number display">{String(index + 1).padStart(2, '0')}</span><span><h3>{project.title}</h3><span className="project-category">{project.category}{project.year ? ` / ${project.year}` : ''}</span></span><ArrowUpRight size={20}/></button>
   </motion.article>;
 }
@@ -209,11 +211,11 @@ function Breakdown() {
   const [manual, setManual] = useState(false);
   const [cut, setCut] = useState(65);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  useMotionValueEvent(scrollYProgress, 'change', v => { if (!manual && enabled) setCut(Math.round(90 - v * 80)); });
+  useMotionValueEvent(scrollYProgress, 'change', v => { if (!manual && enabled && !TOUCH) setCut(Math.round(90 - v * 80)); });
   const titleX = useTransform(scrollYProgress, [0, 1], [30, -30]);
   if (!scene) return null;
   const resize = url => url.replace('/upload/', '/upload/c_scale,w_1200,q_auto,f_auto/');
-  return <section className="breakdown section-wrap" ref={ref} aria-labelledby="breakdown-title"><Reveal className="breakdown-copy"><span className="eyebrow">A LOOK UNDER THE SURFACE</span><motion.h2 id="breakdown-title" className="display" style={enabled ? { x: titleX } : {}}>FROM WEAK.<br/><span className="accent">TO STRONG.</span></motion.h2><p>One input. Five rules.<br/>See how the analyzer responds as a weak password becomes a strong one.</p><span className="breakdown-credit">CYBER-SAFE PASSWORD ANALYZER<br/>HTML5 · CSS3 · JAVASCRIPT</span></Reveal><Reveal className="comparison"><div className="comparison-stage" style={{'--cut': `${enabled || manual ? cut : 50}%`}}><MediaImage src={resize(scene.renders[0].solid)} alt="Password analyzer showing a weak password"/><div className="comparison-final"><MediaImage src={resize(scene.renders[0].final)} alt="Password analyzer showing a strong password"/></div><span className="comparison-label raw-label">WEAK INPUT</span><span className="comparison-label final-label">STRONG INPUT</span><div className="comparison-divider"><span><ChevronLeft size={14}/><ChevronRight size={14}/></span></div><input aria-label="Compare weak and strong password results" aria-valuetext={`${cut}% weak, ${100-cut}% strong`} type="range" min="0" max="100" value={cut} onChange={e => { setManual(true); setCut(Number(e.target.value)); }}/></div><div className="comparison-caption"><span>SLIDE TO SEE THE DIFFERENCE</span><span>DRAG / SCROLL</span></div></Reveal></section>;
+  return <section className="breakdown section-wrap" ref={ref} aria-labelledby="breakdown-title"><Reveal className="breakdown-copy"><span className="eyebrow">A LOOK UNDER THE SURFACE</span><motion.h2 id="breakdown-title" className="display" style={enabled && !TOUCH ? { x: titleX } : {}}>FROM WEAK.<br/><span className="accent">TO STRONG.</span></motion.h2><p>One input. Five rules.<br/>See how the analyzer responds as a weak password becomes a strong one.</p><span className="breakdown-credit">CYBER-SAFE PASSWORD ANALYZER<br/>HTML5 · CSS3 · JAVASCRIPT</span></Reveal><Reveal className="comparison"><div className="comparison-stage" style={{'--cut': `${enabled || manual ? cut : 50}%`}}><MediaImage src={resize(scene.renders[0].solid)} alt="Password analyzer showing a weak password"/><div className="comparison-final"><MediaImage src={resize(scene.renders[0].final)} alt="Password analyzer showing a strong password"/></div><span className="comparison-label raw-label">WEAK INPUT</span><span className="comparison-label final-label">STRONG INPUT</span><div className="comparison-divider"><span><ChevronLeft size={14}/><ChevronRight size={14}/></span></div><input aria-label="Compare weak and strong password results" aria-valuetext={`${cut}% weak, ${100-cut}% strong`} type="range" min="0" max="100" value={cut} onChange={e => { setManual(true); setCut(Number(e.target.value)); }}/></div><div className="comparison-caption"><span>SLIDE TO SEE THE DIFFERENCE</span><span>{TOUCH ? 'DRAG' : 'DRAG / SCROLL'}</span></div></Reveal></section>;
 }
 function About() {
   const enabled = useContext(MotionContext);
@@ -223,7 +225,7 @@ function About() {
     <Reveal className="about-lead"><div><span className="eyebrow">02 / ABOUT ME</span><h2 className="display">NOT JUST CODE.<br/>A WAY TO <span className="accent">SOLVE.</span></h2></div><p>I am a Frontend Developer and SIDH-certified Junior Software Developer focused on building clean, responsive, and logic-first web experiences. Currently expanding my knowledge in computer science fundamentals and Cybersecurity basics, I enjoy solving algorithmic challenges and turning ideas into functional code. For me, web development is about engineering clean logic, secure structures, and writing code that works flawlessly across all devices.</p></Reveal>
     <div className="studio-grid">
       <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SKILLS</h3><p className="eyebrow accent">EDUCATION</p><div className="education-row"><strong>Government Polytechnic, Kanpur</strong><span>IT</span><p>Diploma student in Information Technology.</p></div><div className="education-row"><strong>Junior Software Developer</strong><span>NCVET</span><p>Skill India certification.</p></div><div className="education-row"><strong>Courses & Certificates</strong><p>Google / Coursera · NIELIT</p></div><p className="eyebrow accent skills-heading">TECH TOOLKIT</p><div className="skill-tags">{['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'MS Office', 'Git & GitHub', 'C', 'C++', 'SQL'].map(s => <span key={s}>{s}</span>)}</div><div className="software-row">{[['html', 'HTML5'], ['css', 'CSS3'], ['js', 'JavaScript'], ['bootstrap', 'Bootstrap'], ['c', 'C'], ['cpp', 'C++']].map(([file, name]) => <img key={file} src={`./Asset/svg/${file}.svg`} alt={name} title={name} loading="lazy" width="28" height="28"/>)}</div></Reveal>
-      <div className="process-panel"><Reveal><h3 className="panel-heading">FROM IDEA TO LIVE BUILD</h3></Reveal><div className="process-list"><div className="process-track"><motion.div style={{ scaleY: enabled ? scrollYProgress : 1 }}/></div>{processSteps.map(([num, title, text], i) => <Reveal key={num} className="process-row" delay={i * 0.035}><span className="process-num display">{num}</span><span className="process-node"/><div><h4>{title}</h4><p>{text}</p></div></Reveal>)}</div></div>
+      <div className="process-panel"><Reveal><h3 className="panel-heading">FROM IDEA TO LIVE BUILD</h3></Reveal><div className="process-list"><div className="process-track"><motion.div style={{ scaleY: enabled && !TOUCH ? scrollYProgress : 1 }}/></div>{processSteps.map(([num, title, text], i) => <Reveal key={num} className="process-row" delay={i * 0.035}><span className="process-num display">{num}</span><span className="process-node"/><div><h4>{title}</h4><p>{text}</p></div></Reveal>)}</div></div>
       <Reveal className="quote-panel"><span className="quote-mark display">“</span><blockquote>From clean logic{' '}<br/>and secure structure,{' '}<br/><em>to code that{' '}<br/>just works.</em></blockquote><span className="handwriting">Tanishq</span><div className="quote-bottom">LET’S BUILD<br/>SOMETHING VALUABLE.<span className="quote-symbol" aria-hidden="true">✳</span></div></Reveal>
     </div>
   </section>;
@@ -321,7 +323,7 @@ function App() {
   return <MotionContext.Provider value={enabled}>
     <MotionConfig reducedMotion={enabled ? 'user' : 'always'} transition={{ ease: EASE }}>
       <a className="skip-link" href="#portfolio">Skip to projects</a>
-      <motion.div className="reading-progress" style={{ scaleX: enabled ? progress : scrollYProgress }}/>
+      <motion.div className="reading-progress" style={{ scaleX: enabled && !TOUCH ? progress : scrollYProgress }}/>
       <Header enabled={enabled} onToggle={toggle}/>
       <main>
         <Hero onProject={setProject}/>
