@@ -7,7 +7,7 @@
     "role": "WebRTC · Edge AI · PWA",
     "year": "",
     "category": "Web App",
-    "image": "./Asset/img/projects/zendoc.jpg"
+    "image": "./Asset/img/projects/zendoc.webp"
   },
   {
     "type": "website",
@@ -17,7 +17,7 @@
     "role": "HTML · CSS · Bootstrap · JavaScript",
     "year": "",
     "category": "Developer Tool",
-    "image": "./Asset/img/projects/c-runner.png",
+    "image": "./Asset/img/projects/c-runner.webp",
     "repo": "https://github.com/Tanishq-kushwaha/The-Online-C-Runner"
   },
   {
@@ -28,12 +28,12 @@
     "role": "HTML5 · CSS3 · JavaScript",
     "year": "",
     "category": "Security",
-    "image": "./Asset/img/projects/password-strong.png",
+    "image": "./Asset/img/projects/password-strong.webp",
     "repo": "https://github.com/Tanishq-kushwaha/Cyber-Safe-Password-Analyzer",
     "renders": [
       {
-        "solid": "./Asset/img/projects/password-weak.png",
-        "final": "./Asset/img/projects/password-strong.png"
+        "solid": "./Asset/img/projects/password-weak.webp",
+        "final": "./Asset/img/projects/password-strong.webp"
       }
     ]
   },
@@ -45,7 +45,7 @@
     "role": "GitHub Pages utility",
     "year": "",
     "category": "Utility",
-    "image": "./Asset/img/projects/bte.png",
+    "image": "./Asset/img/projects/bte.webp",
     "repo": "https://github.com/Tanishq-kushwaha/BTE-Result-Generator"
   }
 ]
